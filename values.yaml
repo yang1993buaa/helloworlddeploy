@@ -2,9 +2,9 @@
 replicaCount: 2
 
 image:
-  repository: gohelloworld
+  repository: jingxiang.tencentcloudcr.com/test/gohelloworld
   pullPolicy: IfNotPresent
-  tag: "latest"
+  tag: "106d39d50d66057fd970801817fa06c39ff212b6"
 
 imagePullSecrets: []
 nameOverride: ""
