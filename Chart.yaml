@@ -1,0 +1,12 @@
+apiVersion: v2
+name: gohelloworld
+description: A Helm chart for Go HelloWorld application
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+maintainers:
+  - name: DevOps Team
+keywords:
+  - go
+  - helloworld
+  - web
