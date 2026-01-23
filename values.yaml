@@ -6,7 +6,8 @@ image:
   pullPolicy: IfNotPresent
   tag: "106d39d50d66057fd970801817fa06c39ff212b6"
 
-imagePullSecrets: []
+imagePullSecrets:
+  - name: tcr  # TKE 控制台创建的 TCR 凭证
 nameOverride: ""
 fullnameOverride: ""
 
@@ -86,3 +87,8 @@ configMap:
 secret:
   enabled: false
   data: {}
+
+# Image pull credentials for private registry (TCR)
+# 使用腾讯云 TCR-TKE 自动同步，无需手动配置
+imageCredentials:
+  enabled: false
