@@ -1,12 +1,13 @@
 # Test environment values - 只覆盖与 values.yaml 不同的配置
 # Usage: helm upgrade --install gohelloworld . -f values.yaml -f values-test.yaml -n test
 # ArgoCD: destination.namespace 决定部署的 namespace
+# CI/CD 会自动更新 image.tag 为 commit SHA
 
 replicaCount: 1
 
 image:
-  pullPolicy: Always  # 测试环境始终拉取最新镜像
-  tag: "latest"       # 测试环境使用 latest
+  pullPolicy: IfNotPresent
+  tag: ""  # CI/CD 自动注入 commit SHA，例如: abc123def
 
 # 资源配置 - 测试环境使用较少资源
 resources:
