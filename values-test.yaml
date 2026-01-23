@@ -1,0 +1,42 @@
+# Test environment values - 只覆盖与 values.yaml 不同的配置
+# Usage: helm upgrade --install gohelloworld . -f values.yaml -f values-test.yaml -n test
+# ArgoCD: destination.namespace 决定部署的 namespace
+
+replicaCount: 1
+
+image:
+  pullPolicy: Always  # 测试环境始终拉取最新镜像
+  tag: "latest"       # 测试环境使用 latest
+
+# 资源配置 - 测试环境使用较少资源
+resources:
+  limits:
+    cpu: 100m
+    memory: 128Mi
+  requests:
+    cpu: 50m
+    memory: 64Mi
+
+# 测试环境不启用自动扩缩容 (与默认相同，可省略)
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 3
+
+# 健康检查 - 测试环境更宽松
+healthCheck:
+  initialDelaySeconds: 3
+  periodSeconds: 5
+  timeoutSeconds: 5
+  failureThreshold: 5
+
+# 测试环境变量
+env:
+  - name: LOG_LEVEL
+    value: "debug"
+  - name: ENV
+    value: "test"
+
+# Pod Disruption Budget - 测试环境不启用
+podDisruptionBudget:
+  enabled: false

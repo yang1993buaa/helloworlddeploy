@@ -1,0 +1,70 @@
+# Production environment values - 只覆盖与 values.yaml 不同的配置
+# Usage: helm upgrade --install gohelloworld . -f values.yaml -f values-prod.yaml -n prod
+# ArgoCD: destination.namespace 决定部署的 namespace
+
+replicaCount: 3
+
+image:
+  pullPolicy: IfNotPresent  # 生产环境使用固定镜像
+  tag: ""                   # 由 CI/CD 注入具体的 commit SHA
+
+# 资源配置 - 生产环境需要更多资源
+resources:
+  limits:
+    cpu: 500m
+    memory: 256Mi
+  requests:
+    cpu: 200m
+    memory: 128Mi
+
+# 生产环境启用自动扩缩容
+autoscaling:
+  enabled: true
+  minReplicas: 3
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70
+  targetMemoryUtilizationPercentage: 75
+
+# 生产环境安全上下文 - 更严格
+securityContext:
+  runAsNonRoot: true
+  runAsUser: 1000
+  readOnlyRootFilesystem: true
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop:
+      - ALL
+
+podSecurityContext:
+  fsGroup: 1000
+  runAsNonRoot: true
+
+# 健康检查 - 生产环境更严格
+healthCheck:
+  initialDelaySeconds: 10
+
+# 生产环境变量
+env:
+  - name: LOG_LEVEL
+    value: "info"
+  - name: ENV
+    value: "production"
+
+# Pod 反亲和性 - 确保 Pod 分布在不同节点
+affinity:
+  podAntiAffinity:
+    preferredDuringSchedulingIgnoredDuringExecution:
+      - weight: 100
+        podAffinityTerm:
+          labelSelector:
+            matchExpressions:
+              - key: app.kubernetes.io/name
+                operator: In
+                values:
+                  - gohelloworld
+          topologyKey: kubernetes.io/hostname
+
+# Pod Disruption Budget - 确保高可用
+podDisruptionBudget:
+  enabled: true
+  minAvailable: 2
