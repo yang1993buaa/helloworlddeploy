@@ -4,7 +4,7 @@
 
 replicaCount: 3
 
-image:
+image: jingxiang.tencentcloudcr.com/prod/gohelloworld:20260123-ab240c1
   pullPolicy: IfNotPresent  # 生产环境使用固定镜像
   tag: ""                   # 由 CI/CD 注入具体的 commit SHA
 
